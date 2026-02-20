@@ -1,0 +1,20 @@
+import qrcode
+
+def generator_qr_code(data,file_name):
+    qr = qrcode.QRCode(
+    version=1,  # QR code size (1 to 40)
+    error_correction=qrcode.constants.ERROR_CORRECT_L,  # Error correction level
+    box_size=10,  # Size of each box in the QR grid
+    border=4,  # Border thickness
+    )
+
+    qr.add_data(data)
+    qr.make(fit=True)
+
+    img = qr.make_image(fill="black", back_color="white")
+    img.save("saleeem.png")
+  
+    print("ur qr code saves as:  " ,file_name)
+
+generator_qr_code('https://www.bing.com/search?q=saleem+mobiles+melur&qs=NWU&pq=saleem+mobiles+melur&sc=9-20&cvid=5103F8CCE3F642179338E1342594879C&form=EX0050&sp=1&ghc=1&lq=0&filters=local_ypid:"YN4070x9791218295779936148"&shtp=GetUrl&shid=dbeb9af9-ff66-4e49-8489-d97a786ca1c5&shtk=U2FsZWVtIE1vYmlsZXM%3D&shdk=Rm91bmQgb24gQmluZy4%3D&shhk=IG3o6GtlYzI3evePawaa1ecQtce%2BZMS9oWY6dPIxDGk%3D','saleeem.png')     
+    
